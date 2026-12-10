@@ -32,5 +32,6 @@ The [Data Science Job Salaries dataset](https://www.kaggle.com/datasets/ruchi798
 - Among job titles with at least 10 usable salary records, **Data Architect** had the highest average (**$177,873.91**, 11 records).
 - In this sample, 52.7% of salary records (320 of 607) reported a salary of at least $100,000.
 - In this sample, 2022 had the highest share of salary records at or above $100,000, at 65.1% (207 of 318 records).
+- In this sample, the share of salary records at or above $100,000 rose from 39.2% in 2021 to 65.1% in 2022, an increase of 25.9 percentage points.
 
 The number and mix of records can differ by year, so the annual averages describe this sample. Comparisons are unadjusted for geography, job mix, and inflation. The analysis retains identical records because the dataset has no source identifier that confirms whether they represent the same observation.
