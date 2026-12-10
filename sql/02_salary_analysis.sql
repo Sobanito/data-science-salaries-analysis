@@ -70,3 +70,9 @@ ORDER BY CASE salary_band
     WHEN '< 50 k'       THEN 3
     ELSE 4
 END ASC;
+
+-- 5. What share of salary records reached $100,000 or more each year?
+SELECT work_year, COUNT(*) AS total_records, COUNT(CASE WHEN salary_in_usd >= 100000 THEN 1.0 END) AS records_at_or_above_100k, ROUND(100.0 * COUNT(CASE WHEN salary_in_usd >= 100000 THEN 1.0 END) / COUNT(*), 1) AS percentage
+FROM data_science_salaries
+GROUP BY work_year
+ORDER BY work_year;
