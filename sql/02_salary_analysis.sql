@@ -52,3 +52,21 @@ GROUP BY TRIM(job_title)
 HAVING COUNT(*) >= 10
 ORDER BY avg_salary_usd DESC, title
 LIMIT 10;
+
+-- 4. How are salary records distributed across USD salary bands?
+SELECT CASE
+           WHEN salary_in_usd IS NULL THEN 'Unknown'
+           WHEN salary_in_usd < 50000 THEN '< 50 k'
+           WHEN salary_in_usd < 100000 THEN '50-100 k'
+           ELSE '100 k or more'
+           END                                                                   AS salary_band,
+       COUNT(*)                                                                  AS observations,
+       ROUND(100.0 * COUNT(*) / (SELECT COUNT(*) FROM data_science_salaries), 1) AS percentage
+FROM data_science_salaries
+GROUP BY salary_band
+ORDER BY CASE salary_band
+    WHEN '100 k or more' THEN 1
+    WHEN '50-100 k'     THEN 2
+    WHEN '< 50 k'       THEN 3
+    ELSE 4
+END ASC;
