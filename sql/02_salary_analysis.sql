@@ -76,3 +76,20 @@ SELECT work_year, COUNT(*) AS total_records, COUNT(CASE WHEN salary_in_usd >= 10
 FROM data_science_salaries
 GROUP BY work_year
 ORDER BY work_year;
+
+-- 6. How did the share of salary records at or above $100,000
+--    change from 2021 to 2022, in percentage points?
+WITH yearly_shares AS (SELECT work_year,
+                              COUNT(*)                                                                           AS total_records,
+                              COUNT(CASE WHEN salary_in_usd >= 100000 THEN 1.0 END)                              AS records_at_or_above_100k,
+                              ROUND(100.0 * COUNT(CASE WHEN salary_in_usd >= 100000 THEN 1.0 END) / COUNT(*),
+                                    1)                                                                           AS percentage
+                       FROM data_science_salaries
+                       WHERE work_year = 2021
+                          OR work_year = 2022
+                       GROUP BY work_year)
+SELECT ROUND((SELECT percentage
+        FROM yearly_shares
+        WHERE work_year = 2022) - (SELECT percentage FROM yearly_shares WHERE work_year = 2021), 1) AS change_pp;
+
+
