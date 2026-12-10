@@ -1,1 +1,34 @@
-# data-science-salaries-analysis
+# Data Science Salaries Analysis
+An exploratory SQL project using SQLite and DataGrip to compare reported salaries by work year, experience level, and job title.
+
+## Data
+
+The [Data Science Job Salaries dataset](https://www.kaggle.com/datasets/ruchi798/data-science-job-salaries) provides `ds_salaries.csv`, with 607 salary records from 2020–2022. Each row represents a salary record. All comparisons use the USD amounts supplied by the dataset.
+
+## Project structure
+
+| File | Purpose |
+| --- | --- |
+| [`sql/00_create_table.sql`](sql/00_create_table.sql) | Create the target table for a fresh import. |
+| [`sql/01_data_profile.sql`](sql/01_data_profile.sql) | Inspect columns, count records, check key fields, and flag identical records. |
+| [`sql/02_salary_analysis.sql`](sql/02_salary_analysis.sql) | Compare salaries by year, experience level, and job title. |
+
+## Run in DataGrip
+
+1. Connect to an SQLite database. If you already have the course database with a populated `data_science_salaries` table, skip to step 3.
+2. For a fresh database, run `00_create_table.sql`. [Import the CSV](https://www.jetbrains.com/help/datagrip/use-files-tool-window.html#import-data-from-files-to-database-tables) into the existing `data_science_salaries` table using the first row as headers. Map the 11 named fields by header, leave the unnamed CSV index unmapped, and let SQLite generate `id`.
+3. Open `01_data_profile.sql`, select your SQLite connection in the editor, and run each statement. Expect 607 rows for the original file.
+4. Run each statement in `02_salary_analysis.sql` against the same connection.
+
+## Initial findings
+
+| Year | Salary records | Average salary (USD) |
+| --- | ---: | ---: |
+| 2020 | 72 | 95,813.00 |
+| 2021 | 217 | 99,853.79 |
+| 2022 | 318 | 124,522.01 |
+
+- In this sample, the average was **$61,643.32** for Junior (88 records) and **$199,392.04** for Lead (26 records).
+- Among job titles with at least 10 usable salary records, **Data Architect** had the highest average (**$177,873.91**, 11 records).
+
+The number and mix of records can differ by year, so the annual averages describe this sample. Comparisons are unadjusted for geography, job mix, and inflation. The analysis retains identical records because the dataset has no source identifier that confirms whether they represent the same observation.
