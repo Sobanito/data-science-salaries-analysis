@@ -30,5 +30,6 @@ The [Data Science Job Salaries dataset](https://www.kaggle.com/datasets/ruchi798
 
 - In this sample, the average was **$61,643.32** for Junior (88 records) and **$199,392.04** for Lead (26 records).
 - Among job titles with at least 10 usable salary records, **Data Architect** had the highest average (**$177,873.91**, 11 records).
+- In this sample, 52.7% of salary records (320 of 607) reported a salary of at least $100,000.
 
 The number and mix of records can differ by year, so the annual averages describe this sample. Comparisons are unadjusted for geography, job mix, and inflation. The analysis retains identical records because the dataset has no source identifier that confirms whether they represent the same observation.
