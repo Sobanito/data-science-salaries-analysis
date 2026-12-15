@@ -20,6 +20,17 @@ The [Data Science Job Salaries dataset](https://www.kaggle.com/datasets/ruchi798
 3. Open `01_data_profile.sql`, select your SQLite connection in the editor, and run each statement. Expect 607 rows for the original file.
 4. Run each statement in `02_salary_analysis.sql` against the same connection.
 
+## Data Quality
+
+The dataset was checked for missing and invalid salary values across all three years (2020–2022).
+
+- Total records analyzed: **607**
+- Missing salaries: **0**
+- Zero salaries: **0**
+- Negative salaries: **0**
+
+All salary records contained positive values in USD.
+
 ## Initial findings
 
 | Year | Salary records | Average salary (USD) |
