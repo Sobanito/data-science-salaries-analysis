@@ -36,3 +36,14 @@ GROUP BY
     company_location, company_size
 HAVING COUNT(*) > 1
 ORDER BY records DESC, work_year, job_title;
+
+-- Check salary data quality by year.
+-- Identify missing, zero, and negative salaries.
+SELECT work_year,
+       COUNT(*)                                            as observations,
+       COUNT(CASE WHEN salary_in_usd IS NULL THEN 1.0 END) as missing_salaries,
+       COUNT(CASE WHEN salary_in_usd = 0 THEN 1.0 END)     as zero_salaries,
+       COUNT(CASE WHEN salary_in_usd < 0 THEN 1.0 END)     AS negative_salaries
+from data_science_salaries
+GROUP BY work_year
+ORDER BY work_year;
