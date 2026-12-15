@@ -47,3 +47,43 @@ SELECT work_year,
 from data_science_salaries
 GROUP BY work_year
 ORDER BY work_year;
+
+-- Calculate the number and percentage of additional records
+-- across all repeated combinations of employment and salary attributes.
+WITH repeated_groups AS (
+    SELECT
+        COUNT(*) - 1 AS additional_records,
+        work_year,
+        experience_level,
+        employment_type,
+        job_title,
+        salary,
+        salary_currency,
+        salary_in_usd,
+        employee_residence,
+        remote_ratio,
+        company_location,
+        company_size
+    FROM data_science_salaries
+    GROUP BY
+        work_year,
+        experience_level,
+        employment_type,
+        job_title,
+        salary,
+        salary_currency,
+        salary_in_usd,
+        employee_residence,
+        remote_ratio,
+        company_location,
+        company_size
+    HAVING COUNT(*) > 1
+)
+SELECT
+    SUM(additional_records) AS sum_of_additional_records,
+    ROUND(
+        100.0 * SUM(additional_records) /
+        (SELECT COUNT(*) FROM data_science_salaries),
+        1
+    ) AS percentage
+FROM repeated_groups;
