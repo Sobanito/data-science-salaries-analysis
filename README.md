@@ -31,6 +31,15 @@ The dataset was checked for missing and invalid salary values across all three y
 
 All salary records contained positive values in USD.
 
+### Potential duplicates
+
+The analysis identified **29 groups of identical records** across all 11 salary and employment attributes.
+
+- Additional records beyond the first occurrence: **42**
+- Percentage of all records: **6.9%**
+
+All records were retained because different individuals may share identical salary and employment characteristics. The dataset lacks a unique identifier that would allow duplicate records to be confirmed.
+
 ## Initial findings
 
 | Year | Salary records | Average salary (USD) |
