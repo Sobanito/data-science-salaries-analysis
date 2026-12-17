@@ -92,4 +92,17 @@ SELECT ROUND((SELECT percentage
         FROM yearly_shares
         WHERE work_year = 2022) - (SELECT percentage FROM yearly_shares WHERE work_year = 2021), 1) AS change_pp;
 
-
+-- 7. How do salaries above $300,000 affect the mean and median?
+-- Compare the full dataset with salaries up to $300,000.
+SELECT 'All records'                   AS dataset,
+       COUNT(*)                        AS observations,
+       ROUND(AVG(salary_in_usd), 2)    AS avg_salary,
+       ROUND(MEDIAN(salary_in_usd), 2) AS median_salary
+FROM data_science_salaries
+UNION ALL
+SELECT 'Salaries up to 300k'           AS dataset,
+       COUNT(*)                        AS observations,
+       ROUND(AVG(salary_in_usd), 2)    AS avg_salary,
+       ROUND(MEDIAN(salary_in_usd), 2) AS median_salary
+FROM data_science_salaries
+WHERE salary_in_usd <= 300000;
