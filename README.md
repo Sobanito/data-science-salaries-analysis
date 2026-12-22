@@ -55,5 +55,6 @@ All records were retained because different individuals may share identical sala
 - In this sample, the share of salary records at or above $100,000 rose from 39.2% in 2021 to 65.1% in 2022, an increase of 25.9 percentage points.
 - Excluding 10 salaries above $300,000 reduced the mean salary by 4.57% and the median by 1.55%, demonstrating that the mean was more sensitive to extreme values in this sample.
 - The IQR method identified 10 potential outliers (1.65% of all records), with salaries ranging from $324,000 to $600,000. All exceeded the upper bound of $280,911.
+- In 8.4% of records (51 out of 607), employees lived in a different country from their employer’s location. Among these records, 74.51% were classified as fully remote. The dataset does not provide information about commuting patterns.
 
 The number and mix of records can differ by year, so the annual averages describe this sample. Comparisons are unadjusted for geography, job mix, and inflation. The analysis retains identical records because the dataset has no source identifier that confirms whether they represent the same observation.
