@@ -49,7 +49,7 @@ All records were retained because different individuals may share identical sala
 | 2022 | 318 | 124,522.01 |
 
 - In this sample, the average was **$61,643.32** for Junior (88 records) and **$199,392.04** for Lead (26 records).
-- Among job titles with at least 10 usable salary records, **Data Architect** had the highest average (**$177,873.91**, 11 records).
+- - Among the seven job titles with at least 10 records, **Data Architect** had both the highest mean salary ($177,873.91) and the highest median salary. This result is based on **11 records**
 - In this sample, 52.7% of salary records (320 of 607) reported a salary of at least $100,000.
 - In this sample, 2022 had the highest share of salary records at or above $100,000, at 65.1% (207 of 318 records).
 - In this sample, the share of salary records at or above $100,000 rose from 39.2% in 2021 to 65.1% in 2022, an increase of 25.9 percentage points.
