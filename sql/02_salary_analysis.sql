@@ -135,3 +135,24 @@ FROM data_science_salaries
 GROUP BY job_title
 HAVING observations >= 10
 ORDER BY median_salary DESC;
+
+-- 10. What percentage of employees live in a different country
+--     from their employer's location?
+SELECT COUNT(*) AS total_records,
+       COUNT(CASE WHEN employee_residence <> company_location THEN 1 END)
+           AS cross_border_records,
+       ROUND(100.0 * COUNT(CASE WHEN employee_residence <> company_location THEN 1 END)
+           / COUNT(*), 2) AS cross_border_percentage
+FROM data_science_salaries;
+
+-- 11. How are remote work arrangements distributed among
+--     employees living in a different country from their employer?
+SELECT remote_ratio,
+       COUNT(*)                                                                    AS observations,
+       ROUND(100.0 * COUNT(*) / (SELECT COUNT(*)
+                                 FROM data_science_salaries
+                                 WHERE employee_residence <> company_location), 2) AS percentage
+FROM data_science_salaries
+WHERE employee_residence <> company_location
+GROUP BY remote_ratio
+ORDER BY observations DESC
