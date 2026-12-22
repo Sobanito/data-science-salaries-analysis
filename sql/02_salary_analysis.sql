@@ -106,3 +106,22 @@ SELECT 'Salaries up to 300k'           AS dataset,
        ROUND(MEDIAN(salary_in_usd), 2) AS median_salary
 FROM data_science_salaries
 WHERE salary_in_usd <= 300000;
+
+-- 8. Which salaries are potential outliers according to the IQR method?
+-- Flag salaries outside 1.5 times the IQR below Q1 or above Q3.
+WITH ranked_salaries AS (SELECT salary_in_usd,
+                                ROW_NUMBER() OVER (ORDER BY salary_in_usd) AS row_num
+                         FROM data_science_salaries),
+     quartiles AS (SELECT MAX(CASE WHEN row_num = 152 THEN salary_in_usd END) AS q1,
+                          MAX(CASE WHEN row_num = 304 THEN salary_in_usd END) AS q2,
+                          MAX(CASE WHEN row_num = 456 THEN salary_in_usd END) AS q3
+                   FROM ranked_salaries),
+     bounds AS (SELECT (q3 - q1)              AS IQR,
+                       (q1 - 1.5 * (q3 - q1)) AS lower_bound,
+                       (q3 + 1.5 * (q3 - q1)) AS upper_bound
+                FROM quartiles)
+SELECT salary_in_usd, lower_bound, upper_bound
+FROM bounds
+         CROSS JOIN data_science_salaries
+WHERE salary_in_usd < lower_bound OR salary_in_usd > upper_bound;
+
