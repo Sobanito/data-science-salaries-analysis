@@ -125,3 +125,13 @@ FROM bounds
          CROSS JOIN data_science_salaries
 WHERE salary_in_usd < lower_bound OR salary_in_usd > upper_bound;
 
+-- 9. Which job titles have the highest median salaries in USD?
+-- Include only job titles with at least 10 records.
+SELECT job_title,
+       COUNT(*)                     AS observations,
+       ROUND(AVG(salary_in_usd), 2) AS avg_salary,
+       ROUND(MEDIAN(salary_in_usd), 2) median_salary
+FROM data_science_salaries
+GROUP BY job_title
+HAVING observations >= 10
+ORDER BY median_salary DESC;
