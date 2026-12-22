@@ -148,11 +148,15 @@ FROM data_science_salaries;
 -- 11. How are remote work arrangements distributed among
 --     employees living in a different country from their employer?
 SELECT remote_ratio,
-       COUNT(*)                                                                    AS observations,
-       ROUND(100.0 * COUNT(*) / (SELECT COUNT(*)
-                                 FROM data_science_salaries
-                                 WHERE employee_residence <> company_location), 2) AS percentage
+       COUNT(*) AS cross_border_records,
+       ROUND(
+           100.0 * COUNT(*) / (
+               SELECT COUNT(*)
+               FROM data_science_salaries
+               WHERE employee_residence <> company_location
+           ), 2
+       ) AS percentage_of_cross_border_records
 FROM data_science_salaries
 WHERE employee_residence <> company_location
 GROUP BY remote_ratio
-ORDER BY observations DESC
+ORDER BY cross_border_records DESC;
